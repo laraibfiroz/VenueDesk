@@ -64,8 +64,10 @@ The runner transforms the configured VenueDesk Atlas URI to the dedicated
 `venuedesk_e2e` database and completes a seed before starting Playwright. Each
 scenario resets fixtures. The E2E database access is limited to this database.
 The latest retry seeded 4 users, 7 venues, 6 equipment items, and 14 bookings,
-but the app server did not start, so teardown did not run and the E2E database
-may still contain those fixtures. The application database was not reset.
+but the app server did not start, so automatic teardown did not run. The
+existing isolated E2E teardown was then invoked directly; a new connection
+verified users, venues, equipment, and bookings were all at zero. The
+application database was not reset.
 
 Genuine screenshots captured during the earlier passing run:
 
