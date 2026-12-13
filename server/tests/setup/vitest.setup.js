@@ -1,0 +1,10 @@
+process.env.NODE_ENV = 'test';
+process.env.PORT = '5000';
+process.env.MONGODB_URI = 'mongodb://127.0.0.1:27017/venuedesk';
+process.env.JWT_SECRET = 'test-secret-at-least-32-characters-long';
+process.env.JWT_EXPIRES_IN = '1d';
+process.env.CLIENT_URL = 'http://localhost:5173';
+process.env.APP_TIMEZONE = 'Asia/Kolkata';
+process.env.MAX_BOOKING_HOURS = '8';
+process.env.MIN_LEAD_MINUTES = '30';
+process.env.MAX_ADVANCE_DAYS = '60';

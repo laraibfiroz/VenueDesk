@@ -1,0 +1,33 @@
+{
+  "name": "venuedesk-server",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "make-coordinator": "node scripts/make-coordinator.js",
+    "db:check": "node scripts/check-db.js",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "bcryptjs": "latest",
+    "cors": "latest",
+    "dotenv": "latest",
+    "express": "latest",
+    "express-rate-limit": "latest",
+    "helmet": "latest",
+    "jsonwebtoken": "latest",
+    "luxon": "latest",
+    "mongoose": "latest",
+    "morgan": "latest",
+    "venuedesk": "file:..",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "latest",
+    "supertest": "latest",
+    "vitest": "latest"
+  }
+}
