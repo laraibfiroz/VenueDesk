@@ -29,7 +29,7 @@ Campus venues are commonly organised through chat, paper forms, or spreadsheets,
 | Database | MongoDB Atlas |
 | Client | React 19, Vite 8, React Router 7 library mode |
 | HTTP | Axios |
-| Tests | Vitest, Supertest, Testing Library, mongodb-memory-server |
+| Tests | Vitest, Supertest, Testing Library, mongodb-memory-server, Playwright |
 
 ## Architecture
 
@@ -51,7 +51,7 @@ flowchart LR
 
 - `server/src` — Express application, Mongoose models, routes, controllers, services, middleware, validators, and utilities
 - `server/scripts` — database check, seed, and coordinator promotion scripts
-- `server/tests` — unit and integration test suites
+- `server/tests` — unit, integration, and Playwright acceptance test suites
 - `client/src` — React pages, components, contexts, API modules, utilities, styles, and tests
 - `docs/SPEC.md` — complete application specification
 - `docs/manual-test-plan.md` — manual acceptance test checklist
@@ -95,6 +95,7 @@ npm run dev
 
 - Create a MongoDB Atlas free-cluster database named `venuedesk`.
 - Use a database user that can read and write that database.
+- For the E2E suite, grant that user `readWrite` on the separate `venuedesk_e2e` database as well.
 - Copy `server/.env.example` to `server/.env`; never commit `server/.env`.
 - `MONGODB_URI` must point to the `venuedesk` database.
 - `JWT_SECRET` must contain at least 32 characters.
@@ -121,9 +122,18 @@ npm run make-coordinator --prefix server -- prefix@venuedesk.test
 npm test
 npm run build
 npm run check:db
+npm run test:e2e
 ```
 
 The server unit and integration tests use Vitest and an in-memory MongoDB replica set. The client tests use Vitest and Testing Library.
+
+The Playwright suite runs the 18 browser scenarios in `docs/manual-test-plan.md`
+against the real Vite frontend and Express API. It requires the Atlas connection
+in `server/.env` and derives the isolated `venuedesk_e2e` database; the E2E seed
+script resets only that database. The suite stops before seeding if the Atlas
+connection cannot be established.
+
+Install Chromium once from the `server/` directory with `npx playwright install chromium`.
 
 ## Known limitations
 
@@ -150,19 +160,27 @@ The server unit and integration tests use Vitest and an in-memory MongoDB replic
 
 ![VenueDesk login form validation](docs/screenshots/venuedesk-login-validation.png)
 
-These screenshots show the local client UI. They do not demonstrate a
-successful live API or database connection.
+![VenueDesk seeded venue availability](docs/screenshots/venuedesk-availability.png)
+
+![VenueDesk coordinator booking queue](docs/screenshots/venuedesk-coordinator-queue.png)
+
+The login screenshots show the local client UI. The venue availability and
+coordinator queue screenshots were captured during passing Playwright scenarios
+against the real application and isolated Atlas E2E database.
 
 ## Test results
 
-The latest recorded test breakdown, build, limited browser smoke check, and
-database-check result are in [docs/test-results.md](docs/test-results.md).
+The latest recorded test breakdown, build, 18 browser scenarios, seeded database
+verification, and screenshots are in [docs/test-results.md](docs/test-results.md).
 
 ## CodeZero Usage
 
-CodeZero panel activities have not yet been performed or verified in this
-session. The [CodeZero activity log](docs/codezero-activity-log.md) lists four
-specific activities awaiting genuine results; none are claimed as complete.
+All four requested CodeZero activities are complete. They covered repository
+exploration, overlap logic, form validation/accessibility, and a comparison of
+test evidence and documentation. Findings were checked against source; selected
+auth-form improvements were implemented and tested. The
+[CodeZero activity log](docs/codezero-activity-log.md) records genuine panel
+results and distinguishes prior recorded runs from checks not rerun by CodeZero.
 
 Interview notes are available in
 [docs/INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md).

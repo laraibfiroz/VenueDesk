@@ -37,7 +37,7 @@ export function AuthProvider({ children }) {
   }, [token]);
 
   async function login(body) {
-    const result = await auth.login(body);
+    const result = await authApi.login(body);
     localStorage.setItem('venuedesk_token', result.token);
     setToken(result.token);
     setUser(result.user);
@@ -45,7 +45,7 @@ export function AuthProvider({ children }) {
   }
 
   async function register(body) {
-    const result = await auth.register(body);
+    const result = await authApi.register(body);
     localStorage.setItem('venuedesk_token', result.token);
     setToken(result.token);
     setUser(result.user);

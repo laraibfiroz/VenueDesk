@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 export default function RejectDialog({ open, busy, onConfirm, onClose }) {
   const ref = useRef(null);
+  const titleId = useId();
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
   useEffect(() => {
@@ -13,8 +14,8 @@ export default function RejectDialog({ open, busy, onConfirm, onClose }) {
     onConfirm(note.trim());
   }
   return (
-    <dialog ref={ref} className="dialog" onCancel={(event) => { event.preventDefault(); if (!busy) onClose(); }}>
-      <h2>Reject booking</h2>
+    <dialog ref={ref} className="dialog" aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); if (!busy) onClose(); }}>
+      <h2 id={titleId}>Reject booking</h2>
       <label htmlFor="reject-note">Reason</label>
       <textarea id="reject-note" value={note} onChange={(event) => { setNote(event.target.value); setError(''); }} aria-invalid={Boolean(error)} />
       {error && <p className="field-error" role="alert">{error}</p>}

@@ -1,7 +1,8 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 
 export default function CancelDialog({ open, busy, requiresNote = false, onConfirm, onClose }) {
   const ref = useRef(null);
+  const titleId = useId();
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
   useEffect(() => {
@@ -16,8 +17,8 @@ export default function CancelDialog({ open, busy, requiresNote = false, onConfi
     onConfirm(requiresNote ? { note: note.trim() } : {});
   }
   return (
-    <dialog ref={ref} className="dialog" onCancel={(event) => { event.preventDefault(); if (!busy) onClose(); }}>
-      <h2>Cancel booking</h2>
+    <dialog ref={ref} className="dialog" aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); if (!busy) onClose(); }}>
+      <h2 id={titleId}>Cancel booking</h2>
       {requiresNote && (
         <>
           <label htmlFor="cancel-note">Cancellation note</label>

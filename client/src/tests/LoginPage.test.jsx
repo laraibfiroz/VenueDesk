@@ -31,4 +31,19 @@ describe('LoginPage', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
     await waitFor(() => expect(screen.getByRole('button', { name: 'Logging in…' })).toBeDisabled());
   });
+  it('focuses and clears the first invalid field as the user corrects it', async () => {
+    loginMock.mockReset();
+    render(<MemoryRouter><Routes><Route path="*" element={<LoginPage />} /></Routes></MemoryRouter>);
+    fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+
+    const email = screen.getByLabelText('Email');
+    expect(email).toHaveFocus();
+    expect(screen.getByText('Email is required.')).toBeInTheDocument();
+
+    fireEvent.change(email, { target: { value: 'not-an-email' } });
+    expect(screen.queryByText('Email is required.')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Log in' }));
+    expect(screen.getByText('Enter a valid email.')).toBeInTheDocument();
+    expect(loginMock).not.toHaveBeenCalled();
+  });
 });

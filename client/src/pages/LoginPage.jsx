@@ -13,14 +13,27 @@ export default function LoginPage() {
   const [serverError, setServerError] = useState('');
   const [busy, setBusy] = useState(false);
   if (!loading && user) return <Navigate to="/" replace />;
-  function fill(email, password) { setValues({ email, password }); }
+  function fill(email, password) {
+    setValues({ email, password });
+    setErrors({});
+    setServerError('');
+  }
+  function update(field, value) {
+    setValues((old) => ({ ...old, [field]: value }));
+    setErrors((old) => ({ ...old, [field]: undefined }));
+    setServerError('');
+  }
   async function submit(event) {
     event.preventDefault();
     const next = {};
-    if (!values.email) next.email = 'Email is required.';
+    if (!values.email.trim()) next.email = 'Email is required.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim())) next.email = 'Enter a valid email.';
     if (!values.password) next.password = 'Password is required.';
     setErrors(next);
-    if (Object.keys(next).length) return;
+    if (Object.keys(next).length) {
+      document.getElementById(`login-${Object.keys(next)[0]}`)?.focus();
+      return;
+    }
     setBusy(true);
     setServerError('');
     try {
@@ -38,8 +51,8 @@ export default function LoginPage() {
         <h1>Log in to VenueDesk</h1>
         {serverError && <Alert>{serverError}</Alert>}
         <form onSubmit={submit} noValidate>
-          <FormField id="login-email" label="Email" error={errors.email}><input type="email" value={values.email} onChange={(event) => setValues({ ...values, email: event.target.value })} /></FormField>
-          <FormField id="login-password" label="Password" error={errors.password}><input type="password" value={values.password} onChange={(event) => setValues({ ...values, password: event.target.value })} /></FormField>
+          <FormField id="login-email" label="Email" error={errors.email}><input type="email" autoComplete="email" required value={values.email} onChange={(event) => update('email', event.target.value)} /></FormField>
+          <FormField id="login-password" label="Password" error={errors.password}><input type="password" autoComplete="current-password" required value={values.password} onChange={(event) => update('password', event.target.value)} /></FormField>
           <button type="submit" className="button" disabled={busy}>{busy ? 'Logging in…' : 'Log in'}</button>
         </form>
         <p>New to VenueDesk? <Link to="/register">Create an account</Link></p>

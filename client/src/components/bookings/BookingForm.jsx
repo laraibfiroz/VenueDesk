@@ -4,7 +4,7 @@ import FormField from '../common/FormField.jsx';
 import Alert from '../common/Alert.jsx';
 import EquipmentPicker from '../equipment/EquipmentPicker.jsx';
 import { listVenues, getVenueAvailability } from '../../api/venues.js';
-import { getEquipmentAvailability, listEquipment } from '../../api/equipment.js';
+import { getEquipmentAvailability } from '../../api/equipment.js';
 import { createBooking } from '../../api/bookings.js';
 import { useConfig } from '../../context/ConfigContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
@@ -17,6 +17,7 @@ export default function BookingForm({ initial = {} }) {
   const { showToast } = useToast();
   const [venues, setVenues] = useState([]);
   const [equipment, setEquipment] = useState([]);
+  const [equipmentLoading, setEquipmentLoading] = useState(false);
   const [values, setValues] = useState({
     venueId: initial.venueId || '',
     date: initial.date || todayString(),
@@ -35,10 +36,6 @@ export default function BookingForm({ initial = {} }) {
   useEffect(() => {
     listVenues({}).then(setVenues).catch(() => setServerError({ message: 'Unable to load venues.' }));
   }, []);
-  useEffect(() => {
-    listEquipment({}).then(setEquipment).catch(() => {});
-  }, []);
-
   const venue = venues.find((item) => item.id === values.venueId);
   const startOptions = venue ? timeOptions(venue.openTime, venue.closeTime) : [];
   const endOptions = venue && values.startTime
@@ -48,9 +45,14 @@ export default function BookingForm({ initial = {} }) {
   useEffect(() => {
     if (!venue || !values.date || !values.startTime || !values.endTime) {
       setSlotState(null);
+      setEquipment([]);
+      setEquipmentLoading(false);
       return;
     }
     let active = true;
+    setSlotState(null);
+    setEquipment([]);
+    setEquipmentLoading(true);
     Promise.all([
       getVenueAvailability(venue.id, values.date),
       getEquipmentAvailability({ date: values.date, startTime: values.startTime, endTime: values.endTime })
@@ -65,6 +67,8 @@ export default function BookingForm({ initial = {} }) {
       setEquipment(equipmentRows);
     }).catch(() => {
       if (active) setSlotState(null);
+    }).finally(() => {
+      if (active) setEquipmentLoading(false);
     });
     return () => { active = false; };
   }, [venue?.id, values.date, values.startTime, values.endTime]);
@@ -151,7 +155,10 @@ export default function BookingForm({ initial = {} }) {
       <FormField id="booking-attendees" label="Attendees" hint={venue ? `Capacity: ${venue.capacity}` : undefined} error={errors.attendees}>
         <input type="number" min="1" value={values.attendees} onChange={(event) => update('attendees', event.target.value)} />
       </FormField>
-      {venue && values.date && values.startTime && values.endTime && (
+      {venue && values.date && values.startTime && values.endTime && equipmentLoading && (
+        <p role="status">Checking equipment availability…</p>
+      )}
+      {venue && values.date && values.startTime && values.endTime && slotState && !equipmentLoading && (
         <div>
           <h2>Equipment</h2>
           <EquipmentPicker items={equipment} quantities={quantities} onChange={(id, quantity) => setQuantities((old) => ({ ...old, [id]: quantity }))} />

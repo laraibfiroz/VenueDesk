@@ -4,5 +4,7 @@ server/.env
 dist/
 client/dist/
 coverage/
+server/playwright-report/
+server/test-results/
 *.log
 .DS_Store

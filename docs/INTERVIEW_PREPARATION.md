@@ -71,10 +71,11 @@ script and real demo-account logins remain unverified. Consult
 
 ## Known verification gaps
 
-- Atlas TLS connectivity and the live seed have not been verified.
-- Demo logins against a live database have not been verified.
-- The 18 manual browser scenarios remain unrun.
-- CodeZero panel activity has not yet been supplied or recorded.
+- Atlas live connectivity, the main database seed, demo logins, and the 18
+  Playwright acceptance scenarios have been verified.
+- All four requested CodeZero activities have genuine recorded results. The
+  evidence-comparison activity did not rerun Atlas or Playwright; see the test
+  results and CodeZero activity log for which checks were independently run.
 
 The public repository is available at
 https://github.com/laraibfiroz/VenueDesk.
