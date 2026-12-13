@@ -33,10 +33,10 @@ Result: passed with Vite 8.4.2.
   `venuedesk` and `venuedesk_e2e`.
 - The Atlas CLI reported the M0 cluster was not paused, and the current
   public IPv4 was present as an exact `/32` access-list entry.
-- `npm run db:check --prefix server` passed during the final audit. Atlas
-  connections were nevertheless intermittent: later attempts failed with
-  `tlsv1 alert internal error`, and the MongoDB driver reported
-  `SystemOverloadedError`.
+- `npm run check:db` passed on an earlier spot check. The latest required check
+  failed with `tlsv1 alert internal error`; Atlas connections remain
+  intermittent and the MongoDB driver reported `SystemOverloadedError` during
+  the E2E server startup.
 - The application database seed was not rerun during the final audit because
   `npm run seed` deletes and recreates all four collections. Its previously
   verified counts remain 4 users, 7 venues, 6 equipment items, and 14 bookings.
@@ -44,6 +44,19 @@ Result: passed with Vite 8.4.2.
   responses; these were not repeated during this audit.
 
 Passwords, tokens, and database URIs are intentionally omitted.
+
+## E2E helper diagnostic
+
+The VS Code Problems tool reported `compileError: Error: Set MONGODB_URI in
+server/.env before running E2E tests.` for `server/tests/e2e/test-database.js`.
+The helper intentionally raises this error when no URI is configured. It now
+resolves `server/.env` relative to its own file rather than relying on the
+working directory. From the repository root, the helper loads the configured
+URI and returns only the `/venuedesk_e2e` database path; with an empty URI, the
+guard still fires. The Problems tool continued to report the same error in its
+isolated diagnostic context, which does not provide the configured URI.
+`node --check` passed for the helper and E2E runner. This was not a spelling,
+lint or JavaScript syntax error, and database isolation was not weakened.
 
 ## Playwright browser acceptance suite
 
@@ -60,14 +73,19 @@ with a TLS internal error (`SystemOverloadedError`). Therefore the latest code
 does not have a newly verified 18/18 browser run; these failures indicate
 intermittent Atlas connectivity, not failed scenario assertions.
 
+The most recent Playwright attempt occurred before the E2E helper's
+working-directory-independent `.env` loading change. That helper change passed
+local path/guard checks, but a new Playwright run was not attempted after the
+latest `npm run check:db` failed.
+
 The runner transforms the configured VenueDesk Atlas URI to the dedicated
 `venuedesk_e2e` database and completes a seed before starting Playwright. Each
 scenario resets fixtures. The E2E database access is limited to this database.
 The latest retry seeded 4 users, 7 venues, 6 equipment items, and 14 bookings,
-but the app server did not start, so automatic teardown did not run. The
-existing isolated E2E teardown was then invoked directly; a new connection
-verified users, venues, equipment, and bookings were all at zero. The
-application database was not reset.
+but the app server did not start, so automatic teardown did not run. A direct
+attempt to run the existing isolated E2E teardown also failed to connect with
+the Atlas TLS error. The `venuedesk_e2e` database may still contain the seeded
+fixtures. The application database was not reset.
 
 Genuine screenshots captured during the earlier passing run:
 

@@ -1,4 +1,3 @@
-import 'dotenv/config';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
