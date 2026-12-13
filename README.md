@@ -144,7 +144,24 @@ The server unit and integration tests use Vitest and an in-memory MongoDB replic
 
 ## Screenshots
 
-*Add screenshots here.*
+![VenueDesk login page](docs/screenshots/venuedesk-login.png)
 
-## Development-tool journal
+![VenueDesk login form validation](docs/screenshots/venuedesk-login-validation.png)
+
+These screenshots show the local client UI. They do not demonstrate a
+successful live API or database connection.
+
+## Test results
+
+The latest recorded test breakdown, build, limited browser smoke check, and
+database-check result are in [docs/test-results.md](docs/test-results.md).
+
+## CodeZero Usage
+
+CodeZero panel activities have not yet been performed or verified in this
+session. The [CodeZero activity log](docs/codezero-activity-log.md) lists four
+specific activities awaiting genuine results; none are claimed as complete.
+
+Interview notes are available in
+[docs/INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md).
 
