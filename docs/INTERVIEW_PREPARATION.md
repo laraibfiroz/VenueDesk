@@ -75,5 +75,7 @@ script and real demo-account logins remain unverified. Consult
 - Demo logins against a live database have not been verified.
 - The 18 manual browser scenarios remain unrun.
 - CodeZero panel activity has not yet been supplied or recorded.
-- Public GitHub publication has not been verified.
+
+The public repository is available at
+https://github.com/laraibfiroz/VenueDesk.
 

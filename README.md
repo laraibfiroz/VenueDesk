@@ -2,6 +2,8 @@
 
 VenueDesk is a MERN-stack campus venue and equipment booking application. Student-club organisers request venue and equipment reservations, and coordinators approve or reject those requests while the system prevents venue conflicts and shared equipment shortages.
 
+**Public repository:** [github.com/laraibfiroz/VenueDesk](https://github.com/laraibfiroz/VenueDesk)
+
 ## Problem statement
 
 Campus venues are commonly organised through chat, paper forms, or spreadsheets, causing double bookings and unavailable equipment. VenueDesk provides a single booking workflow with local-time scheduling, availability displays, approval rules, and conflict-safe approval.
