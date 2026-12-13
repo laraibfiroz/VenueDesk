@@ -1,9 +1,17 @@
 # VenueDesk Manual Test Plan
 
 These are automated Playwright acceptance scenarios, not tests performed
-manually. Command: `npm run test:e2e --prefix server`. The Chromium run used the
-real Vite frontend, Express API, and dedicated Atlas `venuedesk_e2e` database.
-All 18 scenarios passed on 2026-12-13. Fixtures were reseeded before each test;
+manually. Command: `npm run test:e2e --prefix server`. The actual-result and
+status columns below record the last complete Chromium run, which passed all 18
+scenarios against the real Vite frontend, Express API, and dedicated Atlas
+`venuedesk_e2e` database before the recent shared calendar-date validation
+change. A later run passed 11 scenarios; 7 did not reach assertions because
+Atlas fixture seeding failed intermittently with a TLS alert. Subsequent
+retries failed before browser scenarios because of Atlas TLS errors. See
+`test-results.md` for the latest verification details; the earlier 18/18 result
+is not a claim that the latest code has passed a complete browser run.
+
+During the earlier complete run, fixtures were reseeded before each test and
 teardown was verified to leave all four E2E collections empty.
 
 | ID | Area | Test | Expected result | Actual result | Status |

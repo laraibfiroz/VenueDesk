@@ -21,6 +21,18 @@ async function authFor(role) {
 }
 
 describe('equipment API', () => {
+  it.each([
+    ['invalid calendar date', 'date=2026-02-31&startTime=10:00&endTime=11:00'],
+    ['time outside the 30-minute grid', 'date=2026-02-28&startTime=10:15&endTime=11:00']
+  ])('rejects equipment availability with %s', async (_label, query) => {
+    const token = await authFor('member');
+    const response = await request(app)
+      .get(`/api/equipment/availability?${query}`)
+      .set('Authorization', `Bearer ${token}`);
+    expect(response.status).toBe(400);
+    expect(response.body.error.code).toBe('VALIDATION_ERROR');
+  });
+
   it('creates and lists equipment for coordinators', async () => {
     const token = await authFor('coordinator');
     const created = await request(app).post('/api/equipment').set('Authorization', `Bearer ${token}`).send({

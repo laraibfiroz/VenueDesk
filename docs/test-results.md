@@ -8,9 +8,9 @@ Command: `npm test`
 
 | Suite | Test files | Tests | Result |
 |---|---:|---:|---|
-| Server (Vitest) | 9 | 37 | Passed |
+| Server (Vitest) | 9 | 39 | Passed |
 | Client (Vitest and Testing Library) | 7 | 13 | Passed |
-| **Total** | **16** | **50** | **Passed** |
+| **Total** | **16** | **52** | **Passed** |
 
 These are server unit/integration tests and client component tests. Browser
 acceptance results are recorded separately below.
@@ -31,12 +31,17 @@ Result: passed with Vite 8.4.2.
   as a `/32` entry; no `0.0.0.0/0` entry exists.
 - Atlas CLI verification showed the database user has `readWrite` only on
   `venuedesk` and `venuedesk_e2e`.
-- `npm run db:check --prefix server`: passed (`Database connection OK.`),
-  including the final check after the egress IP changed.
-- `npm run seed`: passed against the dedicated application database with 4
-  users, 7 venues, 6 equipment items, and 14 bookings.
-- Direct Atlas-backed API checks verified the coordinator and member demo
-  logins and both dashboard responses. Collection counts matched the seed.
+- The Atlas CLI reported the M0 cluster was not paused, and the current
+  public IPv4 was present as an exact `/32` access-list entry.
+- `npm run db:check --prefix server` passed during the final audit. Atlas
+  connections were nevertheless intermittent: later attempts failed with
+  `tlsv1 alert internal error`, and the MongoDB driver reported
+  `SystemOverloadedError`.
+- The application database seed was not rerun during the final audit because
+  `npm run seed` deletes and recreates all four collections. Its previously
+  verified counts remain 4 users, 7 venues, 6 equipment items, and 14 bookings.
+  Earlier direct Atlas-backed API checks verified the demo logins and dashboard
+  responses; these were not repeated during this audit.
 
 Passwords, tokens, and database URIs are intentionally omitted.
 
@@ -44,21 +49,25 @@ Passwords, tokens, and database URIs are intentionally omitted.
 
 Command: `npm run test:e2e --prefix server`
 
-Result: **18 passed, 0 failed** using Chromium against the real Vite frontend,
-Express API, and Atlas `venuedesk_e2e` database. This run was repeated after
-the auth form accessibility and validation updates. The suite covers every scenario
-M1–M18 in `manual-test-plan.md`, including registration/login, coordinator
-permissions, venue search and availability, booking/equipment conflicts,
-approval/rejection/cancellation, API recovery, empty states, 375px layout, and
-keyboard accessibility.
+The last complete passing run recorded **18 passed, 0 failed** using Chromium
+against the real Vite frontend, Express API, and Atlas `venuedesk_e2e` database.
+It preceded the recent shared calendar-date validation change. After that change,
+a full attempt reported 11 passed and 7 failures while per-test fixture seeding
+failed with an Atlas TLS alert before those tests reached their assertions.
+Subsequent retries failed before browser scenarios: one during E2E database
+preflight, and one after seeding when the app server's MongoDB connection failed
+with a TLS internal error (`SystemOverloadedError`). Therefore the latest code
+does not have a newly verified 18/18 browser run; these failures indicate
+intermittent Atlas connectivity, not failed scenario assertions.
 
 The runner transforms the configured VenueDesk Atlas URI to the dedicated
 `venuedesk_e2e` database and completes a seed before starting Playwright. Each
-scenario resets fixtures. The E2E database access is limited to this database;
-after the run, teardown was verified to leave users, venues, equipment, and
-bookings all at zero. The application database remains separately seeded.
+scenario resets fixtures. The E2E database access is limited to this database.
+The latest retry seeded 4 users, 7 venues, 6 equipment items, and 14 bookings,
+but the app server did not start, so teardown did not run and the E2E database
+may still contain those fixtures. The application database was not reset.
 
-Genuine screenshots captured during passing scenarios:
+Genuine screenshots captured during the earlier passing run:
 
 - `screenshots/venuedesk-availability.png`
 - `screenshots/venuedesk-coordinator-queue.png`
@@ -71,6 +80,6 @@ are not counted among the 18 browser scenarios.
 All four CodeZero activities are complete and their findings are recorded in
 `codezero-activity-log.md`. Activity 2's focused overlap test passed (1 file,
 12 tests). Activity 3's focused login/booking tests passed (2 files, 3 tests
-before the auth improvements); the resulting full suite passes 50 tests.
-Activity 4 did not rerun Playwright or Atlas checks; their results here are the
-previously recorded, independently verified runs.
+before the auth improvements). Activity 4 did not rerun Playwright or Atlas
+checks; the browser history and current Atlas connectivity limitations are
+distinguished above.

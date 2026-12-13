@@ -14,13 +14,11 @@
     "lucide-react": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "react-router-dom": "latest",
-    "venuedesk": "file:.."
+    "react-router-dom": "latest"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "latest",
     "@testing-library/react": "latest",
-    "@testing-library/user-event": "latest",
     "@vitejs/plugin-react": "latest",
     "jsdom": "latest",
     "vite": "latest",

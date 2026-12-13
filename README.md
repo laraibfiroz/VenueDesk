@@ -54,7 +54,7 @@ flowchart LR
 - `server/tests` — unit, integration, and Playwright acceptance test suites
 - `client/src` — React pages, components, contexts, API modules, utilities, styles, and tests
 - `docs/SPEC.md` — complete application specification
-- `docs/manual-test-plan.md` — manual acceptance test checklist
+- `docs/manual-test-plan.md` — M1–M18 automated browser acceptance scenarios and outcomes
 
 ## Database design
 
@@ -90,6 +90,11 @@ npm run dev
 ```
 
 5. Open `http://localhost:5173`.
+
+`npm run seed` deletes and recreates the users, venues, equipment, and bookings
+in the database configured by `MONGODB_URI`. Confirm that it points to the
+dedicated VenueDesk database before running it; never use it for production or
+unrelated data.
 
 ## Detailed setup
 
@@ -170,8 +175,9 @@ against the real application and isolated Atlas E2E database.
 
 ## Test results
 
-The latest recorded test breakdown, build, 18 browser scenarios, seeded database
-verification, and screenshots are in [docs/test-results.md](docs/test-results.md).
+The latest recorded test breakdown, build, browser-scenario coverage and run
+history, seeded database verification, and screenshots are in
+[docs/test-results.md](docs/test-results.md).
 
 ## CodeZero Usage
 
@@ -181,7 +187,4 @@ test evidence and documentation. Findings were checked against source; selected
 auth-form improvements were implemented and tested. The
 [CodeZero activity log](docs/codezero-activity-log.md) records genuine panel
 results and distinguishes prior recorded runs from checks not rerun by CodeZero.
-
-Interview notes are available in
-[docs/INTERVIEW_PREPARATION.md](docs/INTERVIEW_PREPARATION.md).
 

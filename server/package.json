@@ -23,7 +23,6 @@
     "luxon": "latest",
     "mongoose": "latest",
     "morgan": "latest",
-    "venuedesk": "file:..",
     "zod": "latest"
   },
   "devDependencies": {
