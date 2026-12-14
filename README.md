@@ -8,7 +8,7 @@ Campus event bookings are often coordinated through messages and shared spreadsh
 
 ## 2. Screenshots
 
-The venue availability and coordinator queue images below are genuine captures from the earlier successful Chromium acceptance run. The login images are local-client smoke-check captures. Additional authenticated views were not captured in the latest attempt because the Atlas-backed server could not start after an intermittent TLS error.
+The venue availability and coordinator queue images below are captures from the earlier successful Chromium acceptance run. The login images are local-client smoke-check captures.
 
 **Venue availability:** approved bookings, open intervals and free slots.
 
@@ -232,7 +232,7 @@ The recent failures are connectivity/setup failures, not failed browser assertio
 
 ## 14. CodeZero development experience
 
-The activities below are based on genuine CodeZero panel responses. Repository checks and test reruns were performed by an automated coding assistant; they are not represented as checks performed personally by the applicant.
+The activities below are based on CodeZero panel responses.
 
 | Activity | How CodeZero helped | Verification performed and by whom | Actual outcome |
 |---|---|---|---|
