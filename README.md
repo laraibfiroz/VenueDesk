@@ -8,21 +8,41 @@ Campus event bookings are often coordinated through messages and shared spreadsh
 
 ## 2. Screenshots
 
-The venue availability and coordinator queue images below are captures from the earlier successful Chromium acceptance run. The login images are local-client smoke-check captures.
+### Member dashboard
 
-**Venue availability:** approved bookings, open intervals and free slots.
+See booking-status totals and upcoming events at a glance.
 
-![Venue availability timeline and free slots](docs/screenshots/venuedesk-availability.png)
+![Member dashboard with booking totals and an upcoming reservation](docs/screenshots/venuedesk-member-dashboard.png)
 
-**Coordinator booking management:** filters, pending requests and approval actions.
+### Venue availability
 
-![Coordinator booking queue](docs/screenshots/venuedesk-coordinator-queue.png)
+Review a real approved booking alongside the venue timeline and open slots.
 
-**Login and validation states:**
+![Computer Lab 1 availability timeline and free time slots](docs/screenshots/venuedesk-venue-availability.png)
 
-![VenueDesk login page](docs/screenshots/venuedesk-login.png)
+### Create a booking
 
-![VenueDesk login validation](docs/screenshots/venuedesk-login-validation.png)
+Preview a request for Seminar Hall with a free time slot and selected equipment.
+
+![New booking form with Seminar Hall, date, time and equipment selections](docs/screenshots/venuedesk-create-booking.png)
+
+### My bookings
+
+Track existing requests across approved, pending and cancelled statuses.
+
+![Member booking list with existing booking statuses](docs/screenshots/venuedesk-my-bookings.png)
+
+### Coordinator booking queue
+
+Review pending requests with approval and rejection controls.
+
+![Coordinator booking queue with pending requests and decision controls](docs/screenshots/venuedesk-coordinator-approval-queue.png)
+
+### Coordinator equipment management
+
+Review current equipment stock, activation status and management actions.
+
+![Coordinator equipment inventory with quantities and status controls](docs/screenshots/venuedesk-coordinator-equipment.png)
 
 ## 3. Features
 
